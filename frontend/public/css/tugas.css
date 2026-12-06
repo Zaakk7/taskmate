@@ -1,0 +1,72 @@
+a.btn { text-decoration: none; }
+
+/* ----- Daftar tugas ----- */
+.status-select {
+  appearance: none; -webkit-appearance: none; border: 0; border-radius: 999px;
+  padding: 6px 28px 6px 12px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+  background-repeat: no-repeat; background-position: right 10px center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none' stroke='%236B7280' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
+}
+.status-select.s-belum  { background-color: #F3F4F6; color: #374151; }
+.status-select.s-sedang { background-color: #DBEAFE; color: var(--dark-blue); }
+.status-select.s-selesai { background-color: #DCFCE7; color: #166534; }
+.status-select:disabled { opacity: .6; cursor: wait; }
+
+.t-title { font-weight: 600; font-size: 15px; }
+.t-desc { display: block; color: var(--text-muted); font-size: 12px; max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t-done .t-title { text-decoration: line-through; color: var(--text-muted); }
+.date-main { font-size: 13px; }
+.date-rel { font-size: 12px; color: var(--text-muted); }
+.date-rel.late { color: #B91C1C; font-weight: 600; }
+
+/* ----- Form tugas ----- */
+.breadcrumb { display: flex; gap: 8px; font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+.breadcrumb a { color: var(--text-muted); text-decoration: none; }
+.breadcrumb a:hover { color: var(--primary); }
+.breadcrumb .current { color: var(--primary); font-weight: 600; }
+
+.form-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-top: 24px; align-items: start; }
+.form-card, .tips-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+
+textarea.field-input { min-height: 120px; resize: vertical; }
+.field-hint { color: var(--text-muted); font-size: 12px; margin-top: 4px; }
+.date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.radio-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.radio-card { position: relative; display: block; cursor: pointer; }
+.radio-card input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.radio-body { display: block; border: 1px solid var(--border); background: var(--light-blue); border-radius: 10px; padding: 12px; }
+.radio-body strong { display: block; font-size: 14px; }
+.radio-body small { color: var(--text-muted); font-size: 12px; }
+.radio-card input:checked + .radio-body { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 2px rgba(37, 99, 235, .2); }
+.radio-card input:focus-visible + .radio-body { outline: 2px solid var(--primary); }
+
+.form-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px; }
+
+.tips-title { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+.tip { background: var(--light-blue); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; font-size: 13px; color: var(--text-muted); }
+.tip strong { display: block; color: var(--text); font-size: 14px; margin-bottom: 2px; }
+
+@media (max-width: 1000px) { .form-layout { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .date-row, .radio-group { grid-template-columns: 1fr; } }
+
+/* ===== Tahap 8: tab status, pencarian, filter ===== */
+.filter-head { padding: 16px 16px 0; }
+.tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--light-blue); padding: 4px; border-radius: 10px; }
+.tab {
+  border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600;
+  color: var(--text-muted); padding: 8px 14px; border-radius: 8px; cursor: pointer;
+  display: inline-flex; gap: 8px; align-items: center;
+}
+.tab:hover { color: var(--primary); }
+.tab.active { background: #fff; color: var(--primary); box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
+.tab .count { background: #E5E7EB; color: #374151; font-size: 11px; padding: 1px 8px; border-radius: 999px; }
+.tab.active .count { background: var(--light-blue); color: var(--dark-blue); }
+
+.filter-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 16px; }
+.filter-select, .sort-btn {
+  border: 1px solid var(--border); border-radius: 10px; background: #F9FAFB;
+  font: inherit; font-size: 14px; color: var(--text); padding: 11px 14px; cursor: pointer;
+}
+.filter-select:focus, .sort-btn:focus { outline: 2px solid rgba(37, 99, 235, .35); border-color: var(--primary); }
+.filter-select { max-width: 220px; }

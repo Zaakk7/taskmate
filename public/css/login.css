@@ -1,0 +1,74 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 20% 20%, #E0E9FF 0, transparent 40%),
+    radial-gradient(circle at 80% 85%, #E8EDFF 0, transparent 40%),
+    #F7F9FF;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--white);
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(37, 99, 235, .08);
+}
+
+.login-logo {
+  width: 64px; height: 64px;
+  border-radius: 16px;
+  background: var(--light-blue);
+  color: var(--primary);
+  margin: 0 auto 16px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.login-title { text-align: center; font-size: 32px; font-weight: 700; }
+.login-subtitle { text-align: center; color: var(--text-muted); font-size: 15px; margin-top: 4px; }
+.login-welcome { text-align: center; color: var(--text-muted); font-size: 15px; margin: 24px 0; }
+
+.form-group { margin-bottom: 18px; }
+.form-label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+
+.input-wrap { position: relative; }
+.icon-left {
+  position: absolute; left: 14px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted); display: flex;
+}
+.form-input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 44px;
+  font: inherit;
+  color: var(--text);
+  background: var(--white);
+}
+.form-input:focus { outline: 2px solid rgba(37, 99, 235, .35); border-color: var(--primary); }
+.form-input.is-invalid { border-color: #DC2626; }
+
+.toggle-password {
+  position: absolute; right: 12px; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: 0; padding: 4px;
+  color: var(--text-muted); cursor: pointer; display: flex;
+}
+.field-error { color: var(--danger); font-size: 13px; margin-top: 6px; }
+
+.divider {
+  display: flex; align-items: center; gap: 12px;
+  color: var(--text-muted); font-size: 12px; letter-spacing: .08em;
+  margin: 24px 0 16px;
+}
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+.demo-box { background: var(--light-blue); border-radius: 10px; padding: 14px 16px; font-size: 14px; }
+.demo-box strong { display: block; color: var(--dark-blue); font-size: 13px; letter-spacing: .04em; margin-bottom: 4px; }
+
+.login-footer { text-align: center; color: var(--text-muted); font-size: 13px; margin-top: 24px; }
